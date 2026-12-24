@@ -24,7 +24,7 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className={`fixed w-full top-0 z-50 transition-all duration-500 ${
+    <nav aria-label="Main" className={`fixed w-full top-0 z-50 transition-all duration-500 ${
       isScrolled 
         ? 'bg-white/95 backdrop-blur-md shadow-sm' 
         : 'bg-transparent'
@@ -53,13 +53,13 @@ const Navbar = () => {
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center space-x-4">
-            <button className="p-2 text-stone-700 hover:text-stone-900 transition-colors duration-300">
+            <button aria-label="Search" aria-disabled="true" className="p-2 text-stone-700 hover:text-stone-900 transition-colors duration-300">
               <Search className="w-5 h-5" />
             </button>
-            <button className="p-2 text-stone-700 hover:text-stone-900 transition-colors duration-300">
+            <button aria-label="Account" aria-disabled="true" className="p-2 text-stone-700 hover:text-stone-900 transition-colors duration-300">
               <User className="w-5 h-5" />
             </button>
-            <button className="p-2 text-stone-700 hover:text-stone-900 transition-colors duration-300">
+            <button aria-label="Shopping bag" aria-disabled="true" className="p-2 text-stone-700 hover:text-stone-900 transition-colors duration-300">
               <ShoppingBag className="w-5 h-5" />
             </button>
           </div>
@@ -67,6 +67,8 @@ const Navbar = () => {
           {/* Mobile Menu Button */}
           <div className="md:hidden">
             <button
+              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="p-2 text-stone-700 hover:text-stone-900 transition-colors duration-300"
             >
@@ -91,13 +93,13 @@ const Navbar = () => {
               </a>
             ))}
             <div className="flex items-center space-x-4 pt-4 border-t border-stone-200">
-              <button className="p-2 text-stone-700 hover:text-stone-900 transition-colors duration-300">
+              <button aria-label="Search" aria-disabled="true" className="p-2 text-stone-700 hover:text-stone-900 transition-colors duration-300">
                 <Search className="w-5 h-5" />
               </button>
-              <button className="p-2 text-stone-700 hover:text-stone-900 transition-colors duration-300">
+              <button aria-label="Account" aria-disabled="true" className="p-2 text-stone-700 hover:text-stone-900 transition-colors duration-300">
                 <User className="w-5 h-5" />
               </button>
-              <button className="p-2 text-stone-700 hover:text-stone-900 transition-colors duration-300">
+              <button aria-label="Shopping bag" aria-disabled="true" className="p-2 text-stone-700 hover:text-stone-900 transition-colors duration-300">
                 <ShoppingBag className="w-5 h-5" />
               </button>
             </div>
