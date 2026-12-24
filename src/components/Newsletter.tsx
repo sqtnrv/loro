@@ -29,12 +29,15 @@ const Newsletter = () => {
 
         <form onSubmit={handleSubmit} className="max-w-md mx-auto">
           <div className="flex flex-col sm:flex-row gap-4">
+            <label htmlFor="newsletter-email" className="sr-only">Email address</label>
             <input
+              id="newsletter-email"
+              aria-describedby="newsletter-note"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email address"
-              className="flex-1 px-4 py-3 bg-white/10 border border-white/20 rounded-sm text-white placeholder-stone-400 focus:outline-none focus:border-white/40 transition-colors duration-300"
+              className="flex-1 px-4 py-3 bg-white/10 border border-white/20 rounded-sm text-white placeholder-stone-400 focus:outline-none focus:border-white transition-colors duration-300"
               required
             />
             <button
@@ -45,7 +48,7 @@ const Newsletter = () => {
               {isSubscribed ? (
                 <>
                   <Check className="w-4 h-4" />
-                  <span>Subscribed</span>
+                  <span>Demo complete</span>
                 </>
               ) : (
                 <>
@@ -57,9 +60,11 @@ const Newsletter = () => {
           </div>
         </form>
 
-        <p className="text-xs text-stone-400 mt-4">
-          By subscribing, you agree to receive marketing emails from Loro Piana. 
-          You can unsubscribe at any time.
+        <p id="newsletter-note" className="text-sm text-stone-300 mt-4">
+          Demo only. Try reader@example.org. No address is sent to a mailing list.
+        </p>
+        <p role="status" className="sr-only">
+          {isSubscribed ? 'Demo complete. No subscription was created.' : ''}
         </p>
       </div>
     </section>
