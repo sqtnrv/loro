@@ -10,12 +10,17 @@ import Footer from './components/Footer';
 function App() {
   return (
     <div className="min-h-screen bg-stone-50">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:p-3">
+        Skip to main content
+      </a>
       <Navbar />
-      <Hero />
-      <ProductShowcase />
-      <Heritage />
-      <Craftsmanship />
-      <Newsletter />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <ProductShowcase />
+        <Heritage />
+        <Craftsmanship />
+        <Newsletter />
+      </main>
       <Footer />
     </div>
   );
